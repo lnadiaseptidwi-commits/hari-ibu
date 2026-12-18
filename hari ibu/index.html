@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panggung Kecil untuk Mama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stage">
+    <!-- Musik Latar (letakkan lagu.mp4 di folder utama hari ibu/) -->
+    <audio id="bgMusic" loop preload="metadata">
+      <source src="lagu.mp4" type="audio/mp4" />
+    </audio>
+    <button class="music-btn muted" id="musicBtn" onclick="toggleMusic()" aria-label="Musik">♪</button>
+
+    <!-- Efek Lampu Sorot -->
+    <div class="spotlight"></div>
+
+    <!-- Container Kelopak Bunga Jatuh -->
+    <div id="petals-container"></div>
+
+    <!-- Tirai Panggung Pembuka -->
+    <div class="curtain-wrapper" id="curtainWrapper">
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
+      <div class="curtain-content" id="curtainContent">
+        <p class="eyebrow">PERTUNJUKAN SPESIAL</p>
+        <h1 class="title">Panggung buat Mama</h1>
+        <p class="subtitle">Untuk satu-satunya penonton sekaligus bintang utamanya.</p>
+        <button class="btn-primary" onclick="openCurtain()">Buka tirai</button>
+      </div>
+    </div>
+
+    <!-- Konten Utama / Babak Cerita -->
+    <main class="slides-container">
+      <!-- Intro -->
+      <section class="slide active" data-slide="0">
+        <p class="eyebrow">BINTANG MALAM INI</p>
+        <h1 class="title">Mama</h1>
+        <p class="body-text">
+          Ma, malam ini giliran Mama yang jadi bintangnya. Duduk dulu ya, nggak usah mikirin kerjaan rumah atau apa pun sebentar. Malam ini cuma buat Mama.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Mulai ceritanya</button>
+      </section>
+
+      <!-- Babak 1 -->
+      <section class="slide" data-slide="1">
+        <p class="eyebrow">BABAK 1 / 7</p>
+        <h2 class="slide-title">Orang Pertama</h2>
+        <p class="body-text">
+          Sebelum aku kenal siapa-siapa di dunia ini, aku udah kenal suara Mama duluan. Dari pertama kali buka mata, sampai sekarang aku mulai sibuk dengan duniaku sendiri—Mama selalu jadi orang pertama yang ada di sana.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Lanjut cerita</button>
+      </section>
+
+      <!-- Babak 2 -->
+      <section class="slide" data-slide="2">
+        <p class="eyebrow">BABAK 2 / 7</p>
+        <h2 class="slide-title">Hal-Hal Kecil</h2>
+        <img src="Image/No1.jpg" alt="Kenangan bersama Mama" class="memory-photo" />
+        <p class="body-text">
+          Mama selalu inget aku suka apa, nggak suka apa, bahkan saat aku sendiri sering lupa. Dari hal paling sepele kayak nanyain <em>"udah makan belum?"</em> sampai pastiin semua kebutuhanku aman—itu semua bahasa cinta Mama yang nggak pernah berisik, tapi paling kerasa.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Lanjut cerita</button>
+      </section>
+
+      <!-- Babak 3 -->
+      <section class="slide" data-slide="3">
+        <p class="eyebrow">BABAK 3 / 7</p>
+        <h2 class="slide-title">Di Balik Punggung Mama</h2>
+        <p class="body-text">
+          Aku tahu, jadi Mama itu nggak punya jam istirahat. Kadang Mama capek, kadang punya banyak pikiran sendiri, tapi jarang banget bilang. Mama selalu milih kelihatan kuat di depan aku, padahal aku tahu pundak Mama juga butuh sandaran.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Lanjut cerita</button>
+      </section>
+
+      <!-- Babak 4 -->
+      <section class="slide" data-slide="4">
+        <p class="eyebrow">BABAK 4 / 7</p>
+        <h2 class="slide-title">Pas Lagi Susah</h2>
+        <p class="body-text">
+          Waktu aku lagi jatuh, gagal, atau ngerasa kewalahan sama semuanya, Mama nggak pernah banyak menghakimi. Kadang Mama nggak perlu ngasih solusi yang ribet—Mama cuma ada di situ, dan itu udah cukup banget buat bikin aku tenang lagi.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Lanjut cerita</button>
+      </section>
+
+      <!-- Babak 5 -->
+      <section class="slide" data-slide="5">
+        <p class="eyebrow">BABAK 5 / 7</p>
+        <h2 class="slide-title">Doa yang Nggak Kelihatan</h2>
+        <p class="body-text">
+          Aku percaya, banyak kemudahan dan hal baik yang aku dapetin sampai hari ini bukan cuma karena usahaku sendiri. Sebagian besarnya pasti datang dari doa-doa Mama yang nggak pernah putus di setiap malam.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Lanjut cerita</button>
+      </section>
+
+      <!-- Babak 6 -->
+      <section class="slide" data-slide="6">
+        <p class="eyebrow">BABAK 6 / 7</p>
+        <h2 class="slide-title">Tentang Hari Ini</h2>
+        <img src="Image/no2.jpg" alt="Foto bareng Mama" class="memory-photo" />
+        <p class="body-text">
+          Sekarang aku udah makin gede, udah mulai banyak belajar dan mengejar mimpiku sendiri. Tapi sejauh apa pun aku melangkah nanti, tempat paling nyaman buat pulang tetap rumah—dan rumah itu adalah di mana ada Mama.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Lanjut cerita</button>
+      </section>
+
+      <!-- Babak 7 -->
+      <section class="slide" data-slide="7">
+        <p class="eyebrow">BABAK 7 / 7</p>
+        <h2 class="slide-title">Janji Kecilku</h2>
+        <p class="body-text">
+          Mungkin aku belum bisa bales semua yang udah Mama kasih. Aku juga mungkin masih sering keras kepala atau kurang peka. Tapi aku janji, aku bakal terus berusaha jadi anak yang baik dan bikin Mama bangga, biar suatu hari nanti Mama bisa senyum lebih lega dan istirahat lebih tenang.
+        </p>
+        <button class="btn-primary" onclick="nextSlide()">Lihat penutup</button>
+      </section>
+
+      <!-- Penutup: Standing Ovation -->
+      <section class="slide" data-slide="8">
+        <p class="eyebrow">STANDING OVATION</p>
+        <h2 class="title">Tepuk Tangan buat Mama</h2>
+        <p class="body-text">
+          Itu ceritanya, Ma. Makasih udah jadi Mama yang nggak pernah libur. Makasih udah bertahan, bersabar, dan tetap menyayangi aku dengan cara paling tulus.
+        </p>
+        <p class="highlight-text">Aku sayang Mama, beneran.</p>
+        <p class="signature">— Nadia, buat Mama</p>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="nextSlide()">Lihat bouquet</button>
+          <button class="btn-link" onclick="restartStory()">Ulang dari awal</button>
+        </div>
+      </section>
+
+      <!-- Hadiah Akhir: Bouquet Mawar Interaktif -->
+      <section class="slide bouquet-slide" data-slide="9">
+        <p class="eyebrow dark">APRESIASI</p>
+        <h2 class="bouquet-title">The Warmth You Gave<br />untuk Mama</h2>
+        <p class="bouquet-subtitle">Bunga kecil buat orang paling kuat yang aku kenal.</p>
+
+        <div class="bouquet-box" id="bouquet" onclick="swayBouquet()">
+          <div class="rose-stack" aria-hidden="true">
+            <span class="rose-item r1">🌹</span>
+            <span class="rose-item r2">🌹</span>
+            <span class="rose-item r3">🌹</span>
+          </div>
+        </div>
+        <p class="hint-text">Ketuk mawarnya, terus ayun-ayun 🤍</p>
+
+        <div class="flower-tags">
+          <div class="tag"><strong>Red Rose</strong> — Love &amp; Admiration</div>
+          <div class="tag"><strong>Pink Rose</strong> — Gratitude &amp; Grace</div>
+          <div class="tag"><strong>Peach Rose</strong> — Deep appreciation</div>
+        </div>
+
+        <button class="btn-outline" onclick="restartStory()">Kembali ke awal</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
